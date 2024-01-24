@@ -26,12 +26,12 @@ See [GA4 Ingestion Pipeline] for details of the data flow.
 > This indicates that the limit was exceeded, either in a single query
 > or multiple large queries running simultaneously.
 
-    __Response Action__ 
-    * Rerun pipeline without modification.
+__Response Action__ 
+* Rerun pipeline without modification.
 
-    __For Repeated Failure__ 
-    * Modify _Loop Batches_ activity to run sequentially  
-    * Rerun pipeline
+__For Repeated Failure__ 
+* Modify _Loop Batches_ activity to run sequentially  
+* Rerun pipeline
 
 
 [GA4 Ingestion Pipeline]:https://github.com/willsql4food/LakehouseToolkit/wiki/GA4-ingestion-pipeline
