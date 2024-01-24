@@ -5,9 +5,7 @@ See [GA4 Ingestion Pipeline] for details of the data flow.
 
 ## Support Notes
 
-### Common Failures
-
-#### BatchToParquet 
+### BatchToParquet 
 
 * ___Stream removed___ error from ___Google BigQuery___ driver
     > Failure happened on 'Source' side. ErrorCode=UserErrorOdbcOperationFailed,  
@@ -32,6 +30,8 @@ __Response Action__
 __For Repeated Failure__ 
 * Modify _Loop Batches_ activity to run sequentially  
 * Rerun pipeline
+
+---
 
 
 [GA4 Ingestion Pipeline]:https://github.com/willsql4food/LakehouseToolkit/wiki/GA4-ingestion-pipeline
