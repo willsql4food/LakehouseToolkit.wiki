@@ -9,8 +9,16 @@ See [GA4 Ingestion Pipeline] for details of the data flow.
 
 #### BatchToParquet 
 
-* ___Stream removed___ error
-    > Failure happened on 'Source' side. ErrorCode=UserErrorOdbcOperationFailed,'Type=Microsoft.DataTransfer.Common.Shared.HybridDeliveryException,Message=ERROR [HY000] [Microsoft][BigQuery] (310) Storage API Error: Error: { code: UNKNOWN, message: Stream removed },Source=Microsoft.DataTransfer.ClientLibrary.Odbc.OdbcConnector,''Type=System.Data.Odbc.OdbcException,Message=ERROR [HY000] [Microsoft][BigQuery] (310) Storage API Error: Error: { code: UNKNOWN, message: Stream removed },Source=Microsoft ODBC Driver for Google BigQuery,'
+* ___Stream removed___ error from ___Google BigQuery___ driver
+    > Failure happened on 'Source' side. ErrorCode=UserErrorOdbcOperationFailed,  
+    > 'Type=Microsoft.DataTransfer.Common.Shared.HybridDeliveryException,  
+    > Message=ERROR [HY000] [Microsoft][BigQuery] (310) Storage API Error:  
+    > Error: { code: UNKNOWN, message: Stream removed },  
+    > Source=Microsoft.DataTransfer.ClientLibrary.Odbc.OdbcConnector,''  
+    > Type=System.Data.Odbc.OdbcException,  
+    > Message=ERROR [HY000] [Microsoft][BigQuery] (310) Storage API Error:   
+    > Error: { code: UNKNOWN, message: __Stream removed__ },  
+    > Source=__Microsoft ODBC Driver for Google BigQuery__,'
 
     > [!NOTE]  
     > Google limits the total row count which can be returned by a query
