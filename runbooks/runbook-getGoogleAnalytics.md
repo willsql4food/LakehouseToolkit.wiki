@@ -18,18 +18,18 @@ See [GA4 Ingestion Pipeline] for details of the data flow.
     > Error: { code: UNKNOWN, message: __Stream removed__ },  
     > Source=__Microsoft ODBC Driver for Google BigQuery__,'
 
+* __Response Action__ 
+    * Rerun pipeline without modification.
+
+* __On Repeated Failure__ 
+    * Modify _Loop Batches_ activity to run sequentially  
+    * Rerun pipeline
+
 > [!NOTE]  
 > Google limits the total row count which can be returned by a query
 > (1M as of 2024-01)  
 > This indicates that the limit was exceeded, either in a single query
 > or multiple large queries running simultaneously.
-
-__Response Action__ 
-* Rerun pipeline without modification.
-
-__For Repeated Failure__ 
-* Modify _Loop Batches_ activity to run sequentially  
-* Rerun pipeline
 
 ---
 
