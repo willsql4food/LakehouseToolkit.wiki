@@ -1,5 +1,28 @@
 # Runbook for _getGoogleAnalytics_ ADF Pipeline
 
-[ga4ingestion]
+See [GA4 Ingestion Pipeline] for details of the data flow.
 
-[ga4ingestion]:./data-flows/GA4-ingestion
+## Support Notes
+
+### Common Failures
+
+#### BatchToParquet 
+
+* ___Stream removed___ error
+    > Failure happened on 'Source' side. ErrorCode=UserErrorOdbcOperationFailed,'Type=Microsoft.DataTransfer.Common.Shared.HybridDeliveryException,Message=ERROR [HY000] [Microsoft][BigQuery] (310) Storage API Error: Error: { code: UNKNOWN, message: Stream removed },Source=Microsoft.DataTransfer.ClientLibrary.Odbc.OdbcConnector,''Type=System.Data.Odbc.OdbcException,Message=ERROR [HY000] [Microsoft][BigQuery] (310) Storage API Error: Error: { code: UNKNOWN, message: Stream removed },Source=Microsoft ODBC Driver for Google BigQuery,'
+
+    > [!NOTE]  
+    > Google limits the total row count which can be returned by a query
+    > (1M as of 2024-01)  
+    > This indicates that the limit was exceeded, either in a single query
+    > or multiple large queries running simultaneously
+
+    __Response Action__ 
+    * Rerun pipeline without modification.
+
+    __For Repeated Failure__ 
+    * Modify _Loop Batches_ activity to run sequentially  
+    * Rerun pipeline
+
+
+[GA4 Ingestion Pipeline]:https://github.com/willsql4food/LakehouseToolkit/wiki/GA4-ingestion-pipeline
