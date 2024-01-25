@@ -23,6 +23,7 @@ See [GA4 Ingestion Pipeline] for details of the data flow.
     __Response Action__ 
     * Ignore - No new data exists at this time in Gooble Big Query
 
+---
 
 #### BatchToParquet 
 
