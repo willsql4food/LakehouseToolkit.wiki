@@ -40,7 +40,7 @@ See [GA4 Ingestion Pipeline] for details of the data flow.
     __Response Action__ 
     * Rerun pipeline without modification.
 
-    __For Repeated Failure__ 
+* __On Repeated Failure__ 
     * Modify _Loop Batches_ activity to run sequentially  
     * Rerun pipeline
 
