@@ -12,6 +12,7 @@ flowchart
     classDef blue fill:#222288,stroke:#000088,stroke-width:2px;
     classDef mdblue fill:#5555aa,stroke:#0000aa,stroke-width:2px;
     classDef yellow fill:#888800,stroke:#444400,stroke-width:2px;
+    classDef brightYellow fill:#BBBB00,stroke:#444400,stroke-width:2px,color:#0000AA;
     classDef red fill:#880000,stroke:#440000,stroke-width:2px;
 
     subgraph "Google Big Query"
@@ -25,7 +26,7 @@ flowchart
             rc[Get Row\nCounts]; class rc blue
 
             over{Over\nLimit?}; class over yellow
-            over2{Still over\nlimit?}; class over2 yellow
+            over2{Still over\nlimit?}; class over2 brightYellow
             logic{Know\nAlgorithm?}; class logic yellow
 
             where[[Simple\nWHERE clause]]; class where blue
