@@ -27,6 +27,19 @@ See [GA4 Ingestion Pipeline] for details of the data flow.
 
 #### BatchToParquet 
 
+* ___GOAWAY___ error from ___Google BigQuery___ driver
+    > Failure happened on 'Source' side.  
+    > ErrorCode=UserErrorOdbcOperationFailed,'Type=Microsoft.DataTransfer.Common.Shared.HybridDeliveryException,  
+    > Message=ERROR [HY000] [Microsoft][BigQuery] (310)  
+    > Storage API Error: Error: { code: UNAVAILABLE, message: GOAWAY received },  
+    > Source=Microsoft.DataTransfer.ClientLibrary.Odbc.OdbcConnector,'' Type=System.Data.Odbc.OdbcException,Message=ERROR [HY000]  
+    > [Microsoft][BigQuery] (310) Storage API Error:  
+    > Error: { code: UNAVAILABLE, message: GOAWAY received },Source=Microsoft ODBC Driver for Google BigQuery,'
+
+    __Response Action__ 
+    * If pipeline fails, rerun pipeline without modification.  
+        * This should be a transient error handled automaticaly by retry logic.
+
 * ___Stream removed___ error from ___Google BigQuery___ driver
     > Failure happened on 'Source' side. ErrorCode=UserErrorOdbcOperationFailed,  
     > 'Type=Microsoft.DataTransfer.Common.Shared.HybridDeliveryException,  
