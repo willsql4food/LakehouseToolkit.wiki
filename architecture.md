@@ -12,6 +12,7 @@ flowchart
 
     subgraph Sources
         gbq[(Google\nBigQuery)]; class gbq blue;
+        sfdc[(Salesforce)]; class sfdc blue;
     end
 
     subgraph Azure
@@ -35,13 +36,20 @@ flowchart
     end
 
     gbq-->adf
+    sfdc-->adf
 
     adf --Bronze\nIngestion--> sabz
-    sabz -.- dq
-    dq -.- dae   --- saelh
-    dq -.- vw    --- saelh
-    dq -.- prd   --- saelh
-    dq -.- sup   --- saelh
 
-    sabz --- aud --- saelh
+    sabz -.- dae   --- saelh
+    sabz -.- vw    --- saelh
+    sabz -.- prd   --- saelh
+    sabz -.- sup   --- saelh
+
+    sabz -.- aud
+    aud -.- saelh
+    aud -.- savw
+
+    sabz -.- dq
+    dq -.- saelh
+    dq -.- savw
 ```
