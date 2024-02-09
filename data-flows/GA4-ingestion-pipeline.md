@@ -26,7 +26,7 @@ flowchart
             rc[Get Row\nCounts]; class rc blue
 
             over{Over\nLimit?}; class over yellow
-            over2{Still over\nlimit?}; class over2 brightYellow
+            over2{Still over\nlimit?}; class over2 yellow
             logic{Know\nAlgorithm?}; class logic yellow
 
             where[[Simple\nWHERE clause]]; class where blue
