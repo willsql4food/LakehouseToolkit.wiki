@@ -6,7 +6,7 @@ Google Big Query imposes a limit of 1M rows returned by a query.  In the event y
 ---
 title: GBQ to Azure
 ---
-flowchart
+flowchart TB
     
     classDef green fill:#44aa44,stroke:#008800,stroke-width:2px;
     classDef blue fill:#222288,stroke:#000088,stroke-width:2px;
