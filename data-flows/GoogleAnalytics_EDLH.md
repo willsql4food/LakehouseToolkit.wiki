@@ -1,4 +1,4 @@
-# Google Analytics to Enterprise Data Lakehouse
+# Google to Enterprise Data Lakehouse
 
 ``` mermaid
 %%{ init: { 'flowchart': { 'curve': 'basis' } } }%%
@@ -21,8 +21,20 @@ flowchart LR
 
     subgraph Google
         ga[(Google Analytics)]; class ga seagreen
+        ads[(Google Ads)]; class ads seagreen
+        sa[(Google\n Search Ads)]; class sa seagreen
+        dv[(Display\n Video 360)]; class dv seagreen
+        cm[(Campaign\n Manager)]; class cm seagreen
+        yt[(YouTube\n Channel)]; class yt seagreen
+
         gbq[(Google Big Query)]; class gbq seagreen
+
         ga --> gbq
+        dv-..-> gbq
+        ads -.-> gbq
+        cm-..-> gbq
+        sa -.-> gbq
+        yt-..-> gbq
     end
 
     subgraph Floor and Decor
