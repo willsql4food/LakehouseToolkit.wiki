@@ -16,29 +16,28 @@ flowchart
     end
 
     subgraph Azure
-        adf[Azure Data\nFactory]; class adf mdblue;
-        sabz([Storage Account\nBronze]); class sabz bronze;
+        subgraph Bronze
+            sabz([Storage Account\nBronze]); class sabz bronze;
+        end
+
+        dq{Data\nQuality\nChecks}; class dq red;
+        aud{Audit}; class aud red;
+
+        subgraph Databricks Workspaces
+            dae[[Data Architecture\n& Engineering]]; class dae green;
+            vw[[VIEW\nCustomer &\nMarketing]]; class vw green;
+            prd[[Product]]; class prd green;
+            sup[[Supply Chain]]; class sup green;
+        end
+
+        subgraph Silver - Delta Live Tables
+            saelh([Enterprise\nData Lakehouse]); class saelh silver;
+            savw([View Silver]); class savw silver;
+        end
     end
 
-    dq{Data\nQuality\nChecks}; class dq red;
-    aud{Audit}; class aud red;
-
-    subgraph Databricks Workspaces
-        dae[[Data Architecture\n& Engineering]]; class dae green;
-        vw[[VIEW\nCustomer &\nMarketing]]; class vw green;
-        prd[[Product]]; class prd green;
-        sup[[Supply Chain]]; class sup green;
-    end
-
-    subgraph Silver - Delta Live Tables
-        saelh([Enterprise\nData Lakehouse]); class saelh silver;
-        savw([View Silver]); class savw silver;
-    end
-
-    gbq-->adf
-    sfdc-->adf
-
-    adf --Bronze\nIngestion--> sabz
+    gbq--"ADF Bronze"-->sabz
+    sfdc--"ADF Bronze"-->sabz
 
     sabz -.- dae   --- saelh
     sabz -.- vw    --- saelh
