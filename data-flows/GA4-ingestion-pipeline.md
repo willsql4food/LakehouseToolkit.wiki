@@ -1,6 +1,6 @@
 # Ingesting Google Big Query via ADF
 
-Google Big Query imposes a limit of 1M rows returned by a query.  In the event your extract anticipates more than the limit, you'll need logic to break it into smaller batches.
+Google Big Query imposes a limit of _approximately_ 1M rows returned by a query.  In the event your extract anticipates more than the limit, you'll need logic to break it into smaller batches.
 
 ``` mermaid
 ---
